@@ -25,10 +25,6 @@ function useWeather(coords: Coords) {
     const ctrl = new AbortController();
     const initial: Partial<Record<SourceId, Result>> = {};
     for (const source of SOURCES) {
-      if (source.disabledReason) {
-        initial[source.id] = { status: "error", message: source.disabledReason };
-        continue;
-      }
       initial[source.id] = { status: "loading" };
       // Each source reports in as soon as it answers; nobody waits for the slowest.
       void source

@@ -22,16 +22,14 @@ function toCondition(id: number): Condition {
   return "cloudy";
 }
 
-const key = import.meta.env.VITE_OPENWEATHER_KEY;
-
 export const openweather: Source = {
   id: "openweather",
   name: "OpenWeather",
   url: "https://openweathermap.org",
-  disabledReason: key ? undefined : "mangler VITE_OPENWEATHER_KEY",
   async fetch({ lat, lon }, signal) {
-    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=no&appid=${key}`;
-    const data = await getJson<Current>(url, signal);
+    // Through our own Worker (worker/index.ts), which adds the API key.
+    const url = new URL(`/api/openweather?lat=${lat}&lon=${lon}`, location.origin);
+    const data = await getJson<Current>(url.href, signal);
     const weather = data.weather[0];
     return {
       source: "openweather",

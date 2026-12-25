@@ -1,9 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "weatherapp",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
   },
+  // Same port as the proxy in vite.config.ts.
+  "dev": { "port": 8791 },
+  // The first deploy needs `wrangler deploy --secrets-file .env.local`; Cloudflare keeps it after that.
+  "secrets": { "required": ["OPENWEATHER_KEY"] },
+  // Query strings hold visitors' coordinates and the API key, so keep them out of the logs.
+  "observability": { "enabled": true, "redact_query_string": true },
 }

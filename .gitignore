@@ -24,3 +24,4 @@ yarn-error.log*
 
 # build output
 /dist
+/.wrangler

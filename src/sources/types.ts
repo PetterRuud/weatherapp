@@ -73,8 +73,6 @@ export interface Source {
   id: SourceId;
   name: string;
   url: string;
-  /** Set when the source is missing config (an API key) and should be skipped. */
-  disabledReason?: string;
   fetch: (coords: Coords, signal: AbortSignal) => Promise<Reading>;
 }
 

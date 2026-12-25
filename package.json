@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
+    "dev:worker": "wrangler dev",
+    "cf-typegen": "wrangler types worker/worker-configuration.d.ts",
     "build": "vp build",
     "preview": "vp preview",
     "prepare": "vp config"
